@@ -1,0 +1,6 @@
+import { recentActivities } from '../data/mockDashboardData'
+import { Icon } from './Icon'
+
+export function ActivityList() {
+  return <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"><div className="flex items-center justify-between"><div><h2 className="text-lg font-bold text-slate-900">Recent activity</h2><p className="mt-1 text-sm text-slate-600">Meera’s latest app and routine updates</p></div><button className="text-sm font-semibold text-teal">View all</button></div><div className="mt-4 divide-y divide-slate-100">{recentActivities.map((activity) => <div className="flex gap-3 py-4" key={activity.title}><span className={`mt-0.5 rounded-full p-2 ${activity.status === 'Completed' ? 'bg-emerald-100 text-emerald-700' : 'bg-blue-100 text-blue-700'}`}><Icon name={activity.status === 'Completed' ? 'check' : 'clock'} className="h-4 w-4" /></span><div className="min-w-0 flex-1"><div className="flex flex-wrap items-center justify-between gap-1"><h3 className="font-semibold text-slate-800">{activity.title}</h3><span className="text-xs font-medium text-slate-500">{activity.time}</span></div><p className="mt-1 text-sm text-slate-600">{activity.detail}</p></div></div>)}</div></section>
+}

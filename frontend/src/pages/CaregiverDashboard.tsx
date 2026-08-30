@@ -1,0 +1,11 @@
+import { ActivityList } from '../components/ActivityList'
+import { AlertsPanel } from '../components/AlertsPanel'
+import { Icon } from '../components/Icon'
+import { PerformanceChart } from '../components/PerformanceChart'
+import { SummaryCard } from '../components/SummaryCard'
+import { patient, summaryMetrics } from '../data/mockDashboardData'
+import { CaregiverLayout } from '../layouts/CaregiverLayout'
+
+export function CaregiverDashboard() {
+  return <CaregiverLayout><header className="border-b border-slate-200 bg-white px-5 py-5 sm:px-8"><div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4"><div><p className="text-sm font-semibold text-teal">Good morning, Ananya</p><h1 className="mt-1 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">Caregiver Dashboard</h1></div><button className="flex items-center gap-2 rounded-lg border border-slate-300 px-4 py-2.5 text-sm font-semibold text-slate-700"><Icon name="bell" className="h-4 w-4"/>2 alerts</button></div></header><div className="mx-auto max-w-7xl px-5 py-7 sm:px-8"><section className="rounded-2xl bg-navy p-5 text-white shadow-sm sm:p-6"><div className="flex flex-wrap items-start justify-between gap-5"><div><p className="text-sm font-semibold text-teal-200">Patient overview</p><h2 className="mt-1 text-2xl font-bold">{patient.name}</h2><p className="mt-1 text-slate-200">{patient.age} years old · {patient.relation}</p></div><div className="rounded-xl bg-white/10 px-5 py-3"><p className="text-sm text-slate-200">Overall cognitive score</p><p className="mt-1 text-3xl font-bold">{patient.cognitiveScore}<span className="text-base font-medium text-slate-300"> / 100</span></p><p className="mt-1 text-xs text-slate-300">{patient.scoreLabel}</p></div></div></section><section className="mt-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">{summaryMetrics.map((metric) => <SummaryCard key={metric.label} metric={metric}/>)}</section><section className="mt-6 grid gap-6 xl:grid-cols-3"><div className="xl:col-span-2"><PerformanceChart/></div><AlertsPanel/></section><section className="mt-6"><ActivityList/></section><p className="mt-6 text-center text-xs leading-5 text-slate-500">This dashboard shows activity information and is not a medical assessment or diagnosis.</p></div></CaregiverLayout>
+}
